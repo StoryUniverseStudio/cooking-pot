@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "schema": 1,
+  "name": "cooking-pot",
+  "title": "Cooking pot",
+  "description": "An adjustable cast iron pot for Blender, with three feet, a wire handle and a lid that fits.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/cooking-pot",
+  "blender": {
+    "tested": "5.3"
+  },
+  "release_files": {
+    "Cooking pot - Hero.blend": {
+      "size": 64237863,
+      "sha256": "378edf64f96d37045fccb44f513e0008947e2e9d07daca4224fd477be07abbd8"
+    }
+  }
+}
