@@ -1,13 +1,23 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.1.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "cooking-pot",
   "title": "Cooking pot",
   "description": "An adjustable cast iron pot for Blender, with three feet, a wire handle and a lid that fits.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/cooking-pot",
+  "tags": [
+    "1800s",
+    "cast-iron",
+    "cauldron",
+    "container",
+    "cooking",
+    "kitchen",
+    "pot"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   },
