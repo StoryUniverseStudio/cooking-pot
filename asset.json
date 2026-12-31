@@ -1,30 +1,158 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "cooking-pot",
   "title": "Cooking pot",
   "description": "An adjustable cast iron pot for Blender, with three feet, a wire handle and a lid that fits.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/cooking-pot",
-  "tags": [
-    "1800s",
-    "cast-iron",
-    "cauldron",
-    "container",
-    "cooking",
-    "kitchen",
-    "pot"
-  ],
+  "tags": ["1800s", "cast-iron", "cauldron", "container", "cooking", "kitchen", "pot"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Cooking pot - Hero.blend": {
-      "size": 64237863,
-      "sha256": "378edf64f96d37045fccb44f513e0008947e2e9d07daca4224fd477be07abbd8"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "cooking-pot-240", "name": "Cooking pot 240", "offer": {"kind": "node_group", "name": "Cooking pot"}, "settings": {"Seed": 1}},
+    {
+      "id": "cooking-pot-240-resting",
+      "name": "Cooking pot 240 resting",
+      "offer": {"kind": "node_group", "name": "Cooking pot"},
+      "settings": {"Seed": 1, "Handle angle": 1.65}
+    },
+    {
+      "id": "large-pot-320",
+      "name": "Large pot 320",
+      "offer": {"kind": "node_group", "name": "Cooking pot"},
+      "settings": {"Seed": 3, "Width": 0.32, "Height": 0.27, "Rim width": 0.285, "Feet": 0.05, "Wall": 0.0055, "Wire": 0.009, "Handle height": 0.165}
+    },
+    {
+      "id": "small-pot-170",
+      "name": "Small pot 170",
+      "offer": {"kind": "node_group", "name": "Cooking pot"},
+      "settings": {"Seed": 4, "Width": 0.17, "Height": 0.14, "Rim width": 0.152, "Feet": 0.028, "Wall": 0.004, "Wire": 0.0055, "Handle height": 0.09}
+    },
+    {"id": "lid-220", "name": "Lid 220", "offer": {"kind": "node_group", "name": "Cooking pot"}, "settings": {"Seed": 5, "Piece": "Lid"}},
+    {
+      "id": "large-lid-290",
+      "name": "Large lid 290",
+      "offer": {"kind": "node_group", "name": "Cooking pot"},
+      "settings": {"Seed": 6, "Piece": "Lid", "Width": 0.32, "Height": 0.27, "Rim width": 0.285, "Feet": 0.05, "Wall": 0.0055}
+    },
+    {
+      "id": "small-lid-155",
+      "name": "Small lid 155",
+      "offer": {"kind": "node_group", "name": "Cooking pot"},
+      "settings": {"Seed": 7, "Piece": "Lid", "Width": 0.17, "Height": 0.14, "Rim width": 0.152, "Feet": 0.028, "Wall": 0.004}
     }
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Cooking pot"}, "setting": "Handle angle", "kind": "turn"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Cooking pot",
+        "kind": "node_group",
+        "file": "Cooking pot.blend",
+        "settings": [
+          {"name": "Piece", "type": "choice", "default": "Pot", "choices": ["Pot", "Lid"], "description": "The pot, or a lid that fits it"},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.24, "min": 0.06, "max": 2.0, "description": "Across the belly"},
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.19,
+            "min": 0.05,
+            "max": 2.0,
+            "description": "From the ground to the rim"
+          },
+          {
+            "name": "Rim width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.216,
+            "min": 0.04,
+            "max": 2.0,
+            "description": "Across the opening, outside"
+          },
+          {"name": "Feet", "type": "number", "unit": "m", "default": 0.038, "min": 0.005, "max": 0.5, "description": "Height of the feet"},
+          {
+            "name": "Wall",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0045,
+            "min": 0.002,
+            "max": 0.05,
+            "description": "Thickness of the iron"
+          },
+          {"name": "Bands", "type": "number", "default": 3.0, "min": 0.0, "max": 5.0, "description": "Raised lines round the belly"},
+          {
+            "name": "Casting marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.7,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Seams from the mould, and the ridge underneath where the iron was poured in"
+          },
+          {
+            "name": "Handle angle",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -1.8,
+            "max": 1.8,
+            "description": "0 is upright, for hanging. About 95 degrees rests on the rim"
+          },
+          {
+            "name": "Handle height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.125,
+            "min": 0.02,
+            "max": 1.0,
+            "description": "Above the ears"
+          },
+          {
+            "name": "Wire",
+            "type": "number",
+            "unit": "m",
+            "default": 0.007,
+            "min": 0.002,
+            "max": 0.05,
+            "description": "Thickness of the handle"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different pot for each number"},
+          {
+            "name": "Roughness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "The grain of the sand it was cast in, and small pits"
+          },
+          {
+            "name": "Soot",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Smoke black, from the bottom up"
+          },
+          {"name": "Wear", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0, "description": "Rubbed edges"},
+          {"name": "Rust", "type": "number", "unit": "factor", "default": 0.2, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Metal", "Handle metal"],
+        "attributes": ["UVMap", "cavity", "rust", "soot", "wear"]
+      },
+      {"name": "Cooking pot", "kind": "object", "file": "Cooking pot.blend"}
+    ]
   }
 }

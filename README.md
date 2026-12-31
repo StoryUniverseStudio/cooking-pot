@@ -13,8 +13,7 @@ An adjustable cast iron pot for Blender, with three feet, a wire handle and a li
 ## Quick start
 
 1. **For an adjustable one,** open `Cooking pot.blend`, or append the **Cooking pot** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For the Hero file,** see [Getting the Hero file](#getting-the-hero-file). It's too big to keep in git.
-3. **For a ready-made one,** append it from the Hero, Standard or Background file.
+3. **For a common size,** use the settings under [Common sizes](#common-sizes).
 4. Replace the two placeholder materials. The pictures here show [Cast iron](https://github.com/StoryUniverseStudio/cast-iron), with [Forged iron](https://github.com/StoryUniverseStudio/forged-iron) on the handle.
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -38,8 +37,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Metal, Handle metal | The materials |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "cooking-pot-240:Hero"
+```
 
 | Piece | Size | For |
 |---|---|---|
@@ -51,17 +55,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Large lid 290 | 29 cm | Fits Large pot 320 |
 | Small lid 155 | 15.5 cm | Fits Small pot 170 |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Cooking pot 240 |
-|---|---|---|
-| Hero | `Cooking pot - Hero.blend` | 304,692 |
-| Standard | `Cooking pot - Standard.blend` | 3,252 |
-| Background | `Cooking pot - Background.blend` | 318 |
+| Level | Faces on Cooking pot 240 |
+||---|---|
+| Hero | 304,692 |
+| Standard | 3,252 |
+| Background | 318 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -78,20 +82,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 The size, three feet, raised bands, angular ears and wrought iron handle follow a [cast iron pot at Colonial Williamsburg](https://emuseum.history.org/objects/725/cast-iron-pot), dated to about 1750 to 1820. It isn't an exact copy, and the lid is a guess.
 
-## Getting the Hero file
+## Changing the design
 
-`Cooking pot - Hero.blend` is 64 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/cooking-pot/releases) and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch cooking-pot`. It downloads the file and checks it.
-- **Or by hand:** download `Cooking.pot.-.Hero.blend` from the release, rename it to `Cooking pot - Hero.blend`, and put it in this folder.
-
-## Rebuilding it
-
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -122,5 +115,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.0:** first version
